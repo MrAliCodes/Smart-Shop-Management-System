@@ -1,0 +1,73 @@
+<div style="display: flex;min-height: 100vh; font-family: Arial; background: #f1f3f4;">
+<!--sidebar-->
+<div style="width: 230px; background: #111827; color: white; padding: 20px;">
+<h1 style="color: #8ab4f8;">SMART SHOP</h1>
+<a routerLink="/dashboard" style="display: block; padding: 12px; background: #1a73e8; border-radius: 8px; cursor: pointer; color: white;text-decoration: none;">Dashboard</a>
+<a *ngIf="isAdmin" routerLink="/users" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Users</a>
+<a routerLink="/categories" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Categories</a>
+<a routerLink="/product" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Products</a>
+<a routerLink="/customer" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Customers</a>
+<a routerLink="/sales" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Sales</a>
+</div>
+<!--Mian-->
+<div style="flex: 1;">
+<!--navbar-->
+<div style="background: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+<h2 style="background: #da1661; color: white; border: none; padding: 10px ; border-radius: 10px; cursor: pointer;">DASHBOARD</h2>
+<div style="display: flex; gap: 15px;align-items: center;">
+    <input placeholder="Search.." style="padding: 8px 12px; border-radius: 20px; border: 1px solid#ddd; outline: none;">
+    <span style="background: #1a73e8; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center;font-weight: bold;">A</span>
+</div>
+</div>
+<!--Cards-->
+<div style="padding: 25px;">
+<p *ngIf="!dashboard">Loading...</p>
+ <button (click)="loaddashboard()" style="background: #16a34a; color: white; border: none; padding: 8px 18px; border-radius: 8px; text-align: center;">Refresh</button>
+<br><br>
+ <div *ngIf="dashboard" style="display: flex; gap: 15px; flex-wrap: wrap;">
+<div style="background: #1a73e8; color: white; padding: 20px; border-radius: 12px;flex: 1;min-width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+<h3 style="margin: 0; font-weight: normal;">Total Products</h3>
+<h1 style="margin: 10px 0 0 ;">{{dashboard.totalProducts}}</h1>
+</div>
+<div style="background:#9334e6; color: white; padding: 20px; border-radius: 12px;flex: 1;min-width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+<h3 style="margin: 0; font-weight: normal;">Total Categories</h3>
+<h1 style="margin: 10px 0 0 ;">{{dashboard.totalCategories}}</h1>
+</div>
+<div style="background:#34a853; color: white; padding: 20px; border-radius: 12px;flex: 1;min-width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+<h3 style="margin: 0; font-weight: normal;">Total Sales</h3>
+<h1 style="margin: 10px 0 0 ;">{{dashboard.totalSales}}</h1>
+</div>
+<div style="background: #f9ab00; color: white; padding: 20px; border-radius: 12px;flex: 1;min-width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+<h3 style="margin: 0; font-weight: normal;">Sale Amount</h3>
+<h1 style="margin: 10px 0 0 ;">{{dashboard.totalSaleAmount}}</h1>
+</div>
+<div style="background: #ea4335; color: white; padding: 20px; border-radius: 12px;flex: 1;min-width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+<h3 style="margin: 0; font-weight: normal;">Low Stock</h3>
+<h1 style="margin: 10px 0 0 ;">{{dashboard.lowStock}}</h1>
+</div>
+<div style="background: #00acc1; color: white; padding: 20px; border-radius: 12px;flex: 1;min-width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+<h3 style="margin: 0; font-weight: normal;">Total Users</h3>
+<h1 style="margin: 10px 0 0 ;">{{dashboard.totalUsers}}</h1>
+</div>
+</div>
+<div style="margin-top: 20px; background: white; padding: 15px; border-radius: 10px;">
+<h3 style="color: red;">Low Stock Products</h3>
+<table style="width: 100%;border-collapse: collapse;">
+    <tr style="background: #f2f2f2;">
+        <th style="padding: 10px; text-align: left;">Product</th>
+        <th style="padding: 10px; text-align: left;">Left</th>
+        <th style="padding: 10px; text-align: left;">Status</th>
+    </tr>
+<tr *ngFor="let p of lowStockProducts" style="border-bottom: 1px solid#ddd;">
+<td style="padding: 10px;">{{p.productName||p.name}}</td>
+<td style="padding: 10px; color: red; font-weight: bold;">
+    {{p.stock??p.Stock??p.quantity??p.Quantity}}
+</td>
+<td style="padding: 10px; ">Product Are low</td>
+</tr>
+</table>
+<p *ngIf="lowStockProducts.length==0" style="color: green; text-align: center;">Stock are correct</p>
+</div>
+</div>
+</div>
+</div>

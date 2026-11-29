@@ -1,0 +1,71 @@
+<div style="display: flex; min-height: 100vh; background: #f0f2f5;;">
+<!--sidebar-->
+<div style="width: 230px; background: #111827; color: white; padding: 20px;">
+<h1 style="color: #8ab4f8;">SMART SHOP</h1>
+<a routerLink="/dashboard" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Dashboard</a>
+<a *ngIf="isAdmin" routerLink="/users" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Users</a>
+<a routerLink="/categories" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Categories</a>
+<a routerLink="/product" style="display: block; padding: 12px; background: #1a73e8; border-radius: 8px; cursor: pointer; color: white;text-decoration: none;">Products</a>
+<a routerLink="/customer" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Customers</a>
+<a routerLink="/sales" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Sales</a>
+</div>
+<!--main-->
+<div style="flex: 1; padding: 25px;">
+<h1 style="background-color: white;color: #da1661; border: none; padding: 10px ; border-radius: 10px; cursor: pointer;">PRODUCTS</h1>
+<div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px; box-shadow: 0 2px rgba(0,0,0,0.05);">
+<h3 style="margin-top: 0;">Add Products</h3>
+<div style="display: flex; gap: 10px ; flex-wrap: wrap;">
+<input [(ngModel)]="newProduct.name" placeholder="Product Name" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none;">
+<input [(ngModel)]="newProduct.price" placeholder="Price" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none;">
+<input [(ngModel)]="newProduct.stock" placeholder="Stock" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none;">
+<input [(ngModel)]="newProduct.categoryId" placeholder="CategoryId" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none;">
+<button *ngIf="!isEdit" (click)="addProduct()" style="background: #16a34a; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold;">Add</button>
+<button *ngIf="isEdit"    (click)="updateProduct()" style="background: #16a34a; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold;">Update</button>
+</div>
+</div>
+<br>
+<!--All product table-->
+<input [(ngModel)]="searchText" placeholder="Search Product..." style="width: 30%; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
+<div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<h3 style="margin: 0;">All Products</h3>
+<button (click)="loadProduct()" style="background: #16a34a; color: white; border: none; padding: 8px 18px; border-radius: 8px;">Refresh</button>
+</div>
+<!--table-->
+<table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+<tr style="background-color: #1e3a4c;color: white; text-align: left;">
+<th style="padding: 13px; border-radius: 8px 0 0 0;">Product Name</th>
+<th style="padding: 13px;">Price</th>
+
+<th style="padding: 13px;">Stock</th>
+
+<th style="padding: 13px;">Category</th>
+
+<th style="padding: 13px;border-radius: 0 8px 8px 0; text-align: center;">Action</th>
+
+</tr>
+
+<tr *ngFor="let p of filteredProducts;let i=index" style="border-bottom: 1px solid #f1f5f9;">
+
+<td style="padding: 13px; font-weight: bold;">{{p.name}}</td>
+<td style="padding: 13px; font-weight: bold;">Rs:  {{p.price}}</td>
+<td style="padding: 13px; "> {{p.stock }}</td>
+<td style="padding: 13px;">
+ {{p.category?.name}}
+</td>
+<td style="padding: 13px; text-align: center;">
+  <button  *ngIf="isAdmin" (click)="deleteProduct(p.id)" style="background:#fee2e2; color: #dc2626; border: none; padding: 7px 15px ;border-radius: 8px; cursor: pointer; font-weight: bold;">Delete</button>
+    <button *ngIf="isAdmin" (click)="editProduct(p)" style="background:#fee2e2; color: #dc2626; border: none; padding: 7px 15px ;border-radius: 8px; cursor: pointer; font-weight: bold;">Edit</button>
+</td>
+
+</tr>
+
+</table>
+
+<p *ngIf="products.length===0" style="text-align: center;color: gray; padding: 20px;">No Product Found</p>
+
+</div>
+
+</div>
+
+</div>

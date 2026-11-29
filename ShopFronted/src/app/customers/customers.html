@@ -1,0 +1,119 @@
+<div style="display: flex; min-height: 100vh; background: #f0f2f5; font-family: sans-serif;">
+
+
+<!--sidebar-->
+
+
+<div style="width: 230px; background: #111827; color: white; padding: 20px;">
+
+<h1 style="color: #8ab4f8;">SMART SHOP</h1>
+<a routerLink="/dashboard" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Dashboard</a>
+
+<a  *ngIf="isAdmin" routerLink="/users" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Users</a>
+
+<a routerLink="/categories" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Categories</a>
+
+
+<a routerLink="/product" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Products</a>
+<a routerLink="/customer" style="display: block; padding: 12px; background: #1a73e8; color: white; text-decoration: none; border-radius: 8px; margin-top: 5px;">Customers</a>
+<a routerLink="/sales" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Sales</a>
+
+
+  
+
+</div>
+
+<!--main area-->
+
+<div style="flex: 1; padding: 25px; ">
+
+<!--uper wale headers-->
+
+<div style="display: flex; justify-content: space-between; align-items: baseline;">
+    <h1 style="background: #da1661; color: white; border: none; padding: 10px ; border-radius: 10px; cursor: pointer;">CUSTOMERS</h1>
+    <div style="background: white; padding: 10px 18px ; border-radius: 20px; font-weight: bold; box-shadow: 0 2px rjba(0,0,0,0.5);">
+        Total:{{customers.length}}
+    </div>
+    <!--REFRESH BUTTON-->
+<button (click)="loadCustomers()" style="background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-bottom: 10px;">Refresh</button>
+
+
+</div>
+
+<!--ADD FORM-->
+
+<div  style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; display: flex; gap: 10px;">
+
+<input [(ngModel)]="newCustomer.name" placeholder="Name" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 1opx;">
+
+<input [(ngModel)]="newCustomer.phone" placeholder="Phone No" style="flex: 1px; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+
+
+<button (click)="addCustomers()" style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; cursor: pointer;">Add Customer</button>
+
+
+</div>
+
+<!--Edit form-->
+
+
+<div *ngIf="editCustomer"  style="background: white; padding: 20px ; border-radius: 12px; margin-top: 20px ; box-shadow: 0 2px 10px rjba(0,0,0,0.5); display: flex; gap: 10px; flex-wrap: wrap;">
+
+<input [(ngModel)]="editName"  style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+
+<input [(ngModel)]="editPhone"  style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+
+<button (click)="updateCustomer(editCustomer.id )" style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; cursor: pointer;">Update</button>
+
+<button (click)="editCustomer=null" style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; cursor: pointer;">Cancel</button>
+
+</div>
+
+
+<!--table-->
+
+<div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+
+<table style="width: 100%; border-collapse: collapse;">
+
+<tr style="background-color: #1e3a4c; color: white; text-align: left;">
+
+<th style="padding: 12px;">S.No</th>
+
+<th style="padding: 12px;">Name</th>
+
+<th style="padding: 12px;">Phone</th>
+
+<th style="padding: 12px;">Action</th>
+
+
+</tr>
+
+<tr *ngFor="let c of customers;let i=index" style="border-bottom: 1px solid #f0f0f0;">
+
+<td style="padding: 12px;">{{i+1}}</td>
+
+<td style="padding: 12px;">{{c.name}}</td>
+
+<td style="padding: 12px;">{{c.phone}}</td>
+
+
+<td style="padding: 12px">
+
+
+
+<button *ngIf="isAdmin" (click)="deleteCustomer(c.id )" style="background: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-right: 5px;">Delete</button>
+
+
+<button *ngIf="isAdmin" (click)="startEdit(c)" style="background: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-right: 5px;">Edit</button>
+
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>

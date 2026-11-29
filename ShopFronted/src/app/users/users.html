@@ -1,0 +1,94 @@
+<div style="display: flex; min-height: 100vh; font-family: inter,sans-serif; background: #f8f9fa;">
+<!--siwbaar-->
+
+
+
+<div style="width: 230px; background: #111827; color: white; padding: 20px;">
+<h1 style="color: #8ab4f8;">SMART SHOP</h1>
+
+<a routerLink="/dashboard" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Dashboard</a>
+
+
+<a routerLink="/users" style="display: block; padding: 12px; background: #1a73e8; border-radius: 8px; cursor: pointer; color: white;text-decoration: none;">Users</a>
+  
+
+<a routerLink="/categories" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Categories</a>
+
+
+
+
+
+<a routerLink="/product" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Products</a>
+
+
+<a routerLink="/customer" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Customers</a>
+
+
+<a routerLink="/sales" style="display: block; padding: 12px; cursor: pointer;color: white; text-decoration: none;">Sales</a>
+
+</div>
+
+
+
+
+
+
+<!--main-->
+<div style="flex-direction: 1; padding: 28px;">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<div>
+<h2 style="background: #da1661; color: white; border: none; padding: 10px ; border-radius: 10px; cursor: pointer;">USERS</h2>
+<p style="color: #666;margin: 6px; ">Total Users:<b style="color: #1a73e8;">{{users.length}}</b></p>
+</div>
+<button (click)="loadUsers()" style="background: #1a73e8;color: white; border: 1px solid #ddd;padding: 10px 18px; border-radius: 10px; cursor: pointer; ">Refresh</button>
+</div>
+<!--Add form-->
+
+<div style="background: white; padding: 20px; border-radius: 16px; margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+<input [(ngModel)]="newUser.name" placeholder="Name" style="flex: 1px; min-width: 140px; padding: 13px; border: 1px solid #e0e0e0; border-radius: 10px;">
+<input [(ngModel)]="newUser.address" placeholder="Address" style="flex: 1px; min-width: 140px; padding: 13px; border: 1px solid #e0e0e0; border-radius: 10px;">
+<input [(ngModel)]="newUser.email" placeholder="Email" style="flex: 1px; min-width: 140px; padding: 13px; border: 1px solid #e0e0e0; border-radius: 10px;">
+<input [(ngModel)]="newUser.password" placeholder="Password" style="flex: 1px; min-width: 140px; padding: 13px; border: 1px solid #e0e0e0; border-radius: 10px;">
+<button (click)="addUser()" style="background: #1a73e8; color: white; border: none; padding: 13px 26px; border-radius: 10px; cursor: pointer; font-weight: 600;">Add Users</button>
+</div>
+<!--Edot foem-->
+<div *ngIf="editUser" style="background: #fff3cd; padding: 20px; border-radius: 16px; margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+<input [(ngModel)]="editName" style="flex: 1;padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<input [(ngModel)]="editAddress" style="flex: 1;padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<input [(ngModel)]="editEmail" style="flex: 1;padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<input [(ngModel)]="editPassword" style="flex: 1;padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<button (click)="updateUser(editUser.id)" style="background: #34a853; color: white; border: none; padding: 12px 22px; border-radius: 10px;">Update</button>
+<button (click)="editUser=null" style="background: #34a853; color: white; border: none; padding: 12px 22px; border-radius: 10px;">Cancel</button>
+</div>
+<!--table-->
+<div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+<tr style="background-color: #1e3a4c; color: white; text-align: left;">
+<th style="padding: 12px;">S.No</th>
+<th style="padding: 12px;">Name</th>
+<th style="padding: 12px;">Address</th>
+<th style="padding: 12px;">Email</th>
+<th style="padding: 12px;">Password</th>
+<th style="padding: 12px;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let u of users;let i=index" style="border-bottom: 1px solid #f0f0f0;">
+<td style="padding: 12px;">{{i+1}}</td>
+<td style="padding: 12px;">{{u.name}}</td>
+<td style="padding: 12px;">{{u.address}}</td>
+<td style="padding: 12px;">{{u.email }}</td>
+<td style="padding: 12px;">{{u.password}}</td>
+<td style="padding: 12px">
+<button (click)="startEdit(u)" style="background: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-right: 5px;">Edit</button>
+<button (click)="deleteUser(u.id )" style="background: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-right: 5px;">Delete</button>
+</td>
+</tr>
+</tbody>
+
+</table>
+</div>
+</div>
+</div>

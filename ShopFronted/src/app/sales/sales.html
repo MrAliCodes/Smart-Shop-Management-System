@@ -1,0 +1,119 @@
+<div style="display: flex; min-height: 100vh; background: #f0f2f5; font-family: sans-serif;">
+<!--side barrr-->
+<div style="width: 230px; background: #111827; color: white; padding: 20px;">
+ <h1 style="color: #8ab4f8;">SMART SHOP</h1>
+<a routerLink="/dashboard" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Dashboard</a>
+<a *ngIf="isAdmin" routerLink="/users" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Users</a>
+<a routerLink="/categories" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Categories</a>
+<a routerLink="/product" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Products</a>
+<a routerLink="/customer" style="display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px;">Customers</a>
+<a routerLink="/sales" style="display: block; padding: 12px; background: #1a73e8; color: white; text-decoration: none; border-radius: 8px; margin-top: 5px;">Sales</a>
+</div>
+<!--main area-->
+<div style="flex: 1; padding: 25px; ">
+<!--uper wale headers-->
+<div style="display: flex; justify-content: space-between; align-items: baseline;">
+    <h1 style="background: #da1661; color: white; border: none; padding: 10px ; border-radius: 10px; cursor: pointer;">SALES</h1>
+    <div style="background: white; padding: 10px 18px ; border-radius: 50px; font-weight: bold; box-shadow: 0 2px rjba(0,0,0,0.5);">
+        Total:{{Sales.length}}
+    </div>
+    <!--REFRESH BUTTON-->
+<button (click)="loadSales()" style="background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-bottom: 10px;">Refresh</button>
+</div>
+<!--add extraaa-->
+<div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; display: flex; gap: 10px;">
+<input type="date" [(ngModel)]="newSale.date" placeholder="Select Date" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<input [(ngModel)]="newSale.total" placeholder="Total Amount" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<select [(ngModel)]="tempCustomerId" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<option [ngValue]="0" disabled>Select Customer</option>
+<option *ngFor="let c of customers" [value]="c.Id||c.id">{{c.name||c.Name}}</option>
+</select>
+<select [(ngModel)]="tempProductId" name="tempProductId" class="from-select" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<option [ngValue]="0" disabled>Select Products</option>
+<option *ngFor="let p of products" [ngValue]="p.id||p.Id">{{p.name}}-{{p.price}}</option>
+</select>
+<input type="number" [(ngModel)]="tempQuantity" name="tempQuantity" class="from-control" placeholder="Enter Quantity" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<input [(ngModel)]="newSale.paymentMethod" placeholder="Payment Method" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<button (click)="addItem()" style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; cursor: pointer;">Add Sale</button>
+</div>
+<!--seleced items-->
+<div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+  <h3 style="color: #1e3a4c; margin-bottom: 15px;">
+    Selected Items: {{ selectedItems}}
+  </h3>
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr style="background-color: #1e3a4c; color: white; text-align: left;">
+      <th style="padding: 12px;">Name</th>
+      <th style="padding: 12px;">Price</th>
+      <th style="padding: 12px;">Quantity</th>
+      <th style="padding: 12px;">Total</th>
+    </tr>
+    <tr *ngFor="let item of selectedItems" style="border-bottom: 1px solid #f0f0f0;">
+      <td style="padding: 12px;">{{item.name}}</td>
+      <td style="padding: 12px;">{{item.price}}</td>
+      <td style="padding: 12px;">{{item.quantity}}</td>
+      <td style="padding: 12px;">{{item.price*item.quantity}}</td>
+    </tr>
+  </table>
+  <button (click)="SaveAllSales()"
+  style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; margin-top: 15px; cursor: pointer;">
+    Save All Sales
+  </button>
+</div>
+<!--add sales card-->
+<div *ngIf="editSale"  style="background: white; padding: 20px ; border-radius: 12px; margin-top: 20px ; box-shadow: 0 2px 10px rjba(0,0,0,0.5); display: flex; gap: 10px; flex-wrap: wrap;">
+<input type="number" [(ngModel)]="editTotal" placeholder="New Total" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px;">
+<button (click)="updateSale(editSale.id ?? editSale.Id)" style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; cursor: pointer;">Save</button>
+<button (click)="editSale=null" style="background: #1a73e8; color: white; border: none; padding: 12px 22px; border-radius: 10px; cursor: pointer;">Cancel</button>
+</div>
+<!--tables-->
+<div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+<table style="width: 100%; border-collapse: collapse;">
+<tr style="background-color: #1e3a4c; color: white; text-align: left;">
+<th style="padding: 12px;">S.No</th>
+<th style="padding: 12px;">Date</th>
+<th style="padding: 12px;">Customer Name</th>
+<th style="padding: 12px;">Products</th>
+<th style="padding: 12px;">Quantity</th>
+<th style="padding: 12px;">Total Amount</th>
+<th style="padding: 12px;">Payment Method</th>
+<th style="padding: 12px;">Action</th>
+</tr>
+<tr *ngFor="let s of Sales; let i=index" style="border-bottom: 1px solid #f0f0f0;">
+<td style="padding: 12px;">{{i+1}}</td>
+<td style="padding: 12px; white-space: nowrap;">
+{{s.date | date:'dd-MM-yyyy'}}
+</td>
+<td style="padding: 12px;">
+{{s.customerName}}
+</td>
+<!-- Products Column -->
+<td style="padding: 12px; min-width: 150px;">
+<div *ngFor="let p of s.products" style="margin-bottom: 5px;">
+{{p}}
+</div>
+</td>
+<td style="padding: 12px;">
+{{s.totalQuantity}}
+</td>
+<td style="padding: 12px;">
+{{s.totalAmount}}
+</td>
+<td style="padding: 12px;">
+{{s.paymentMethod}}
+</td>
+<td style="padding: 12px; white-space: nowrap;">
+<button *ngIf="isAdmin" (click)="startEdit(s)"
+style="background: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-right: 5px;">
+Edit
+</button>
+<button *ngIf="isAdmin" (click)="deleteSale(s.billId)"
+style="background: #1a73e8; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-right: 5px;">
+Delete
+</button>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
